@@ -131,14 +131,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // VI EJC GOIANA
         2015: {
-            versiculo: "Mas os que esperam no Senhor renovam as suas forças; subirão com asas como águias; correrão e não se cansarão; andarão e não se fatigarão.",
-            referencia: "Isaías 40,31"
+            versiculo: "Mas os que esperam no Senhor renovarão as suas forças; subirão com asas como águias; correrão, e não se cansarão; andarão, e não se fatigarão.",
+            referencia: "Isaías 40,31",
+
+            musica: "Nas Asas do Senhor",
+            artista: "Celina Borges"
         },
 
         // VII EJC GOIANA
         2017: {
             versiculo: "Todo aquele que está em Cristo é nova criatura, passou o que era velho, eis que tudo se fez novo.",
-            referencia: "2 Coríntios 5,17"
+            referencia: "2 Coríntios 5,17",
+
+            musica: "Recomeçar",
+            artista: "Colo de Deus"
         },
 
         // VIII EJC GOIANA
@@ -149,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
             musica: "Canção de Pedro",
             artista: "Banda DOM"
         },
-        
+
         // IX EJC GOIANA
         2022: {
             versiculo: "Quem beber da água que eu lhe der nunca mais terá sede.",
