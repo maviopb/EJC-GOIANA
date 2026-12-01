@@ -57,28 +57,6 @@ experiência digital de fé, memória e pertencimento.
 | Git | Controle de versionamento |
 | GitHub | Gerenciamento do código-fonte |
 
-## 🚀 Executando o projeto
-
-Clone o repositório:
-
-```bash
-git clone https://github.com/maviopb/EJC-GOIANA.git
-```
-
-Acesse a pasta:
-
-```bash
-cd EJC-GOIANA
-```
-
-Abra no Visual Studio Code:
-
-```bash
-code .
-```
-
-Utilize a extensão Live Server para executar 
-o projeto localmente.
 
 ## 🔐 Segurança e acesso
 
