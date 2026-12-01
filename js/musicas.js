@@ -81,6 +81,12 @@ document.addEventListener("DOMContentLoaded", () => {
             titulo: "Jardim",
             artista: "Fraternidade São João Paulo II",
             capa: "jardim.jpg"
+        },
+
+        {
+            titulo: "Bem Querer II",
+            artista: "Marcos Góes",
+            capa: "bem-querer-ii.jpg"
         }
     ];
 
