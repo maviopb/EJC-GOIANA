@@ -105,6 +105,162 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     ];
 
+    // =========================================
+    // VERSÍCULOS E MÚSICAS DOS ENCONTROS
+    // =========================================
+
+    const detalhesEncontros = {
+
+        // I EJC GOIANA
+        2003: {},
+
+        // II EJC GOIANA
+        2005: {
+            versiculo: "Farei de ti, luz das nações.",
+            referencia: "Isaías 49,6"
+        },
+
+        // III EJC GOIANA
+        2007: {},
+
+        // IV EJC GOIANA
+        2011: {},
+
+        // V EJC GOIANA
+        2013: {},
+
+        // VI EJC GOIANA
+        2015: {
+            versiculo: "Mas os que esperam no Senhor renovam as suas forças; subirão com asas como águias; correrão e não se cansarão; andarão e não se fatigarão.",
+            referencia: "Isaías 40,31"
+        },
+
+        // VII EJC GOIANA
+        2017: {
+            versiculo: "Todo aquele que está em Cristo é nova criatura, passou o que era velho, eis que tudo se fez novo.",
+            referencia: "2 Coríntios 5,17"
+        },
+
+        // VIII EJC GOIANA
+        2019: {
+            versiculo: "Vinde após mim e vos farei pescadores de homens.",
+            referencia: "Mateus 4,19",
+
+            musica: "Canção de Pedro",
+            artista: "Banda DOM"
+        },
+        
+        // IX EJC GOIANA
+        2022: {
+            versiculo: "Quem beber da água que eu lhe der nunca mais terá sede.",
+            referencia: "João 4,13-14",
+
+            musica: "O Poço",
+            artista: "Juninho Cassimiro e Frei Gilson"
+        },
+
+        // X EJC GOIANA
+        2024: {
+            versiculo: "Eis-me aqui, envia-me!",
+            referencia: "Isaías 6,8",
+
+            musica: "Eis-me Aqui",
+            artista: "Comunidade Católica Colo de Deus"
+        },
+
+        // XI EJC GOIANA
+        2025: {
+            versiculo: "Serás como um jardim bem irrigado, como uma fonte cujas águas nunca faltam.",
+            referencia: "Isaías 58,11-12",
+
+            musica: "Jardim",
+            artista: "Fraternidade São João Paulo II"
+        }
+
+    };
+
+
+    // =========================================
+    // ATUALIZAR DETALHES DO ENCONTRO
+    // =========================================
+
+    function atualizarDetalhesEncontro(ano) {
+
+        const detalhes = detalhesEncontros[ano] || {};
+
+        const blocoVersiculo =
+            document.getElementById("jardim-versiculo");
+
+        const textoBiblico =
+            document.getElementById("jardim-texto-biblico");
+
+        const referencia =
+            document.getElementById("jardim-referencia");
+
+        const blocoMusica =
+            document.getElementById("jardim-musica");
+
+        const nomeMusica =
+            document.getElementById("jardim-musica-nome");
+
+        const artista =
+            document.getElementById("jardim-musica-artista");
+
+
+        // Verifica se os elementos existem
+
+        if (
+            !blocoVersiculo ||
+            !textoBiblico ||
+            !referencia ||
+            !blocoMusica ||
+            !nomeMusica ||
+            !artista
+        ) {
+            return;
+        }
+
+
+        // =====================================
+        // VERSÍCULO
+        // =====================================
+
+        blocoVersiculo.hidden =
+            !detalhes.versiculo && !detalhes.referencia;
+
+        textoBiblico.textContent =
+            detalhes.versiculo
+                ? `“${detalhes.versiculo}”`
+                : "";
+
+        textoBiblico.hidden =
+            !detalhes.versiculo;
+
+        referencia.textContent =
+            detalhes.referencia || "";
+
+        referencia.hidden =
+            !detalhes.referencia;
+
+
+        // =====================================
+        // MÚSICA-TEMA
+        // =====================================
+
+        blocoMusica.hidden =
+            !detalhes.musica;
+
+        nomeMusica.textContent =
+            detalhes.musica || "";
+
+        artista.textContent =
+            detalhes.artista || "";
+
+        artista.hidden =
+            !detalhes.artista;
+
+    }
+
     // FUNÇÃO PARA CRIAR CADA FLOR
 
     function criarFlor(encontro, indice) {
@@ -411,6 +567,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const encontro = encontros[indice];
 
+        atualizarDetalhesEncontro(encontro.ano);
+
         document.querySelectorAll(".jardim-flor")
             .forEach((flor, posicao) => {
 
@@ -431,8 +589,8 @@ document.addEventListener("DOMContentLoaded", () => {
         document.querySelector(
             ".jardim-memoria-etiqueta"
         ).textContent = indice === 0
-            ? "ONDE TUDO COMEÇOU"
-            : `CAPÍTULO ${String(indice + 1).padStart(2, "0")}`;
+                ? "ONDE TUDO COMEÇOU"
+                : `CAPÍTULO ${String(indice + 1).padStart(2, "0")}`;
 
         document.getElementById(
             "jardim-edicao"
@@ -455,78 +613,78 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-// =========================================
-// CRIAÇÃO DO GRAMADO NATURAL
-// =========================================
+    // =========================================
+    // CRIAÇÃO DO GRAMADO NATURAL
+    // =========================================
 
-const gramado = document.getElementById("jardim-gramado");
+    const gramado = document.getElementById("jardim-gramado");
 
-if (gramado) {
+    if (gramado) {
 
-    const coresGrama = [
-        "#A8BF9C",
-        "#91AD86",
-        "#B5CBA8",
-        "#83A17D",
-        "#C2D3B4"
-    ];
+        const coresGrama = [
+            "#A8BF9C",
+            "#91AD86",
+            "#B5CBA8",
+            "#83A17D",
+            "#C2D3B4"
+        ];
 
-    const quantidadeGrama =
-        window.innerWidth <= 768 ? 90 : 200;
+        const quantidadeGrama =
+            window.innerWidth <= 768 ? 90 : 200;
 
-    for (let i = 0; i < quantidadeGrama; i++) {
+        for (let i = 0; i < quantidadeGrama; i++) {
 
-        const grama = document.createElement("span");
+            const grama = document.createElement("span");
 
-        grama.className = "jardim-grama";
+            grama.className = "jardim-grama";
 
-        grama.style.setProperty(
-            "--grama-x",
-            `${Math.random() * 100}%`
-        );
+            grama.style.setProperty(
+                "--grama-x",
+                `${Math.random() * 100}%`
+            );
 
-        grama.style.setProperty(
-            "--grama-y",
-            `${Math.random() * 12}px`
-        );
+            grama.style.setProperty(
+                "--grama-y",
+                `${Math.random() * 12}px`
+            );
 
-        grama.style.setProperty(
-            "--grama-altura",
-            `${6 + Math.random() * 24}px`
-        );
+            grama.style.setProperty(
+                "--grama-altura",
+                `${6 + Math.random() * 24}px`
+            );
 
-        grama.style.setProperty(
-            "--grama-largura",
-            `${1.5 + Math.random() * 2.5}px`
-        );
+            grama.style.setProperty(
+                "--grama-largura",
+                `${1.5 + Math.random() * 2.5}px`
+            );
 
-        grama.style.setProperty(
-            "--grama-cor",
-            coresGrama[
+            grama.style.setProperty(
+                "--grama-cor",
+                coresGrama[
                 Math.floor(Math.random() * coresGrama.length)
-            ]
-        );
+                ]
+            );
 
-        grama.style.setProperty(
-            "--grama-opacidade",
-            `${0.25 + Math.random() * 0.40}`
-        );
+            grama.style.setProperty(
+                "--grama-opacidade",
+                `${0.25 + Math.random() * 0.40}`
+            );
 
-        grama.style.setProperty(
-            "--grama-tempo",
-            `${2 + Math.random() * 3}s`
-        );
+            grama.style.setProperty(
+                "--grama-tempo",
+                `${2 + Math.random() * 3}s`
+            );
 
-        grama.style.setProperty(
-            "--grama-atraso",
-            `${Math.random() * -5}s`
-        );
+            grama.style.setProperty(
+                "--grama-atraso",
+                `${Math.random() * -5}s`
+            );
 
-        gramado.appendChild(grama);
+            gramado.appendChild(grama);
+
+        }
 
     }
-
-}
 
     // PARTÍCULAS DOURADAS
 
@@ -605,66 +763,66 @@ if (gramado) {
 
     // MOVIMENTO AUTOMÁTICO DO JARDIM MOBILE
 
-const mobileJardim = window.matchMedia(
-    "(max-width: 768px)"
-);
+    const mobileJardim = window.matchMedia(
+        "(max-width: 768px)"
+    );
 
-const reduzirMovimentoJardim = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-);
+    const reduzirMovimentoJardim = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
 
-let direcaoJardim = 1;
-let pausaJardim = 0;
-let posicaoJardim = 0;
+    let direcaoJardim = 1;
+    let pausaJardim = 0;
+    let posicaoJardim = 0;
 
-flores.addEventListener("touchstart", () => {
-    pausaJardim = Infinity;
-}, { passive: true });
+    flores.addEventListener("touchstart", () => {
+        pausaJardim = Infinity;
+    }, { passive: true });
 
-function retomarJardim() {
-    posicaoJardim = flores.scrollLeft;
-    pausaJardim = performance.now() + 5000;
-}
+    function retomarJardim() {
+        posicaoJardim = flores.scrollLeft;
+        pausaJardim = performance.now() + 5000;
+    }
 
-flores.addEventListener("touchend", retomarJardim);
-flores.addEventListener("touchcancel", retomarJardim);
-flores.addEventListener("click", retomarJardim);
+    flores.addEventListener("touchend", retomarJardim);
+    flores.addEventListener("touchcancel", retomarJardim);
+    flores.addEventListener("click", retomarJardim);
 
-function moverJardim(tempo) {
+    function moverJardim(tempo) {
 
-    if (
-        mobileJardim.matches &&
-        !reduzirMovimentoJardim.matches &&
-        !document.hidden &&
-        jardim.classList.contains("jardim-na-tela") &&
-        tempo > pausaJardim
-    ) {
+        if (
+            mobileJardim.matches &&
+            !reduzirMovimentoJardim.matches &&
+            !document.hidden &&
+            jardim.classList.contains("jardim-na-tela") &&
+            tempo > pausaJardim
+        ) {
 
-        const limite =
-            flores.scrollWidth - flores.clientWidth;
+            const limite =
+                flores.scrollWidth - flores.clientWidth;
 
-        if (limite > 0) {
+            if (limite > 0) {
 
-            posicaoJardim += 0.35 * direcaoJardim;
+                posicaoJardim += 0.35 * direcaoJardim;
 
-            if (posicaoJardim >= limite) {
-                posicaoJardim = limite;
-                direcaoJardim = -1;
+                if (posicaoJardim >= limite) {
+                    posicaoJardim = limite;
+                    direcaoJardim = -1;
+                }
+
+                if (posicaoJardim <= 0) {
+                    posicaoJardim = 0;
+                    direcaoJardim = 1;
+                }
+
+                flores.scrollLeft = posicaoJardim;
             }
-
-            if (posicaoJardim <= 0) {
-                posicaoJardim = 0;
-                direcaoJardim = 1;
-            }
-
-            flores.scrollLeft = posicaoJardim;
         }
+
+        requestAnimationFrame(moverJardim);
     }
 
     requestAnimationFrame(moverJardim);
-}
-
-requestAnimationFrame(moverJardim);
 
     // SELECIONA O PRIMEIRO ENCONTRO
 

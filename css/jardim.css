@@ -676,3 +676,190 @@
         margin-top: 35px;
     }
 }
+
+/* =========================================
+   JARDIM — VERSÍCULOS E MÚSICAS
+   ========================================= */
+
+.jardim-versiculo {
+    max-width: 580px;
+    margin: 25px auto 0;
+    padding: 20px 15px;
+    text-align: center;
+}
+
+.jardim-versiculo::before {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 1px;
+    background: #D4AC67;
+    margin: 0 auto 20px;
+}
+
+#jardim-texto-biblico {
+    color: #345675;
+    font-size: clamp(16px, 2vw, 21px);
+    font-style: italic;
+    line-height: 1.7;
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+#jardim-referencia {
+    color: #B08A4A;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* CARTÃO DA MÚSICA */
+
+.jardim-musica {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    width: min(92%, 380px);
+    margin: 25px auto 15px;
+    padding: 16px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, .45);
+    border: 1px solid rgba(176, 138, 74, .22);
+    border-radius: 20px;
+
+    text-align: left;
+
+    box-shadow: 0 8px 25px
+        rgba(52, 86, 117, .04);
+}
+
+.jardim-musica-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+
+    background: rgba(212, 172, 103, .12);
+    border: 1px solid rgba(212, 172, 103, .20);
+    border-radius: 15px;
+
+    color: #B08A4A;
+}
+
+.jardim-musica-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.jardim-musica-info span {
+    color: #B08A4A;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+#jardim-musica-nome {
+    color: #345675;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+#jardim-musica-artista {
+    color: #58758B;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* OCULTA INFORMAÇÕES NÃO DISPONÍVEIS */
+
+.jardim-versiculo[hidden],
+.jardim-musica[hidden],
+#jardim-texto-biblico[hidden],
+#jardim-referencia[hidden],
+#jardim-musica-artista[hidden] {
+    display: none !important;
+}
+
+/* PERMITE QUE O CARTÃO CRESÇA */
+
+.jardim-memoria {
+    height: auto;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+
+.jardim-versiculo:not([hidden]),
+.jardim-musica:not([hidden]) {
+    animation: jardim-detalhes-entrada .5s ease;
+}
+
+@keyframes jardim-detalhes-entrada {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+
+    .jardim-versiculo {
+        margin-top: 15px;
+        padding: 15px 20px;
+    }
+
+    #jardim-texto-biblico {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    #jardim-referencia {
+        font-size: 11px;
+    }
+
+    .jardim-musica {
+        width: min(90%, 340px);
+        padding: 12px;
+        gap: 12px;
+        margin-top: 15px;
+    }
+
+    .jardim-musica-icone {
+        width: 44px;
+        height: 44px;
+    }
+
+    #jardim-musica-nome {
+        font-size: 15px;
+    }
+
+    #jardim-musica-artista {
+        font-size: 11px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .jardim-versiculo,
+    .jardim-musica {
+        animation: none !important;
+    }
+
+}
