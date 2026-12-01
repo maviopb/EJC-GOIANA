@@ -514,3 +514,79 @@
         transition: none;
     }
 }
+/* =====================================
+   PERFIL SPOTIFY - EJC GOIANA
+   ===================================== */
+
+.spotify-perfil {
+    text-align: center;
+    max-width: 650px;
+    margin: 50px auto 20px;
+    padding: 40px 20px;
+}
+
+.spotify-etiqueta {
+    color: #B08A4A;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.spotify-perfil h3 {
+    color: #345675;
+    font-size: clamp(24px, 4vw, 36px);
+    font-weight: 500;
+    margin: 18px 0;
+}
+
+.spotify-perfil p {
+    color: #58758B;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.spotify-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    background: #1DB954;
+    color: #FFFFFF;
+
+    padding: 15px 28px;
+    border-radius: 50px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition: all .3s ease;
+}
+
+.spotify-botao svg {
+    width: 23px;
+    height: 23px;
+}
+
+.spotify-botao:hover {
+    background: #169C46;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(29,185,84,.20);
+    color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+
+    .spotify-perfil {
+        margin-top: 25px;
+        padding: 25px 20px;
+    }
+
+    .spotify-etiqueta {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+}
