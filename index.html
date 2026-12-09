@@ -161,6 +161,41 @@
         </div>
       </div>
     </section>
+    <!-- =====================================
+     VISUALIZADOR DE IMAGENS DA AGENDA
+====================================== -->
+    <dialog class="agenda-modal" id="agenda-modal"
+        aria-label="Arte de divulgação do evento">
+
+      <div class="agenda-modal-conteudo">
+
+          <button type="button"
+                class="agenda-modal-fechar"
+                id="agenda-modal-fechar"
+                aria-label="Fechar imagem">
+
+            <svg viewBox="0 0 24 24"
+                 width="24"
+                 height="24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round">
+
+                <path d="M6 6L18 18M18 6L6 18"/>
+
+            </svg>
+
+          </button>
+
+        <img id="agenda-modal-imagem"
+             alt="Arte de divulgação do evento">
+
+        <p id="agenda-modal-titulo"></p>
+
+      </div>
+
+    </dialog>
 
     <!-- FIM DA AGENDA MENSAL -->
 

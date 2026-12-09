@@ -518,3 +518,274 @@ html {
 #agenda {
     scroll-margin-top: 110px;
 }
+/* =========================================
+   MINIATURA DO EVENTO
+========================================= */
+
+.agenda-miniatura {
+    position: relative;
+    display: block;
+
+    width: 105px;
+    height: 125px;
+    flex-shrink: 0;
+
+    padding: 0;
+    overflow: hidden;
+
+    background: #eaf3f9;
+    border: 1px solid rgba(139, 185, 213, .25);
+    border-radius: 14px;
+
+    cursor: zoom-in;
+
+    transition: transform .3s ease,
+                box-shadow .3s ease;
+}
+
+.agenda-miniatura img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform .4s ease;
+}
+
+.agenda-miniatura:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 25px rgba(52, 86, 117, .15);
+}
+
+.agenda-miniatura:hover img {
+    transform: scale(1.06);
+}
+
+.agenda-miniatura-icone {
+    position: absolute;
+    bottom: 7px;
+    right: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    color: #ffffff;
+    background: rgba(52, 86, 117, .75);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border-radius: 50%;
+}
+
+.agenda-miniatura-icone svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* LINK DE DIVULGAÇÃO */
+
+.agenda-ver-arte {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 0;
+    margin-top: 12px;
+
+    background: transparent;
+    border: none;
+
+    color: #b38d4c;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.agenda-ver-arte:hover {
+    color: #345675;
+}
+
+.agenda-ver-arte svg {
+    width: 13px;
+    height: 13px;
+}
+
+/* =========================================
+   MODAL DE AMPLIAÇÃO
+========================================= */
+
+.agenda-modal {
+    position: fixed;
+    inset: 0;
+
+    width: min(92vw, 700px);
+    max-width: 92vw;
+    max-height: 95dvh;
+
+    padding: 0;
+    margin: auto;
+
+    background: transparent;
+    border: none;
+
+    overflow: auto;
+    color: #ffffff;
+}
+
+.agenda-modal::backdrop {
+    background: rgba(15, 32, 48, .85);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.agenda-modal[open] {
+    animation: agenda-modal-entrada .3s ease;
+}
+
+.agenda-modal-conteudo {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 48px 15px 15px;
+}
+
+.agenda-modal-conteudo img {
+    display: block;
+
+    width: auto;
+    height: auto;
+
+    max-width: 100%;
+    max-height: 75vh;
+    max-height: 75dvh;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, .30);
+}
+
+.agenda-modal-fechar {
+    position: absolute;
+    top: 0;
+    right: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    color: #ffffff;
+    background: rgba(255, 255, 255, .12);
+
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+.agenda-modal-fechar:hover {
+    background: rgba(255, 255, 255, .25);
+}
+
+#agenda-modal-titulo {
+    margin: 18px 0 0;
+
+    color: #ffffff;
+    font-size: 14px;
+    text-align: center;
+}
+
+body.agenda-modal-aberto {
+    overflow: hidden;
+}
+
+@keyframes agenda-modal-entrada {
+    from {
+        opacity: 0;
+        transform: scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .agenda-miniatura {
+        width: 85px;
+        height: 105px;
+        border-radius: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .agenda-miniatura {
+        width: 62px;
+        height: 80px;
+        border-radius: 9px;
+    }
+
+    .agenda-miniatura-icone {
+        width: 20px;
+        height: 20px;
+
+        bottom: 4px;
+        right: 4px;
+    }
+
+    .agenda-miniatura-icone svg {
+        width: 11px;
+        height: 11px;
+    }
+
+    .agenda-evento:has(.agenda-miniatura) {
+        gap: 9px;
+    }
+
+    .agenda-ver-arte {
+        font-size: 10px;
+    }
+
+    .agenda-modal-conteudo {
+        padding: 48px 5px 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .agenda-modal,
+    .agenda-miniatura,
+    .agenda-miniatura img {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
