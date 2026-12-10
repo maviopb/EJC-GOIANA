@@ -290,3 +290,25 @@ button:disabled {
     background: #fff0f0;
     border-color: #e8c2c2;
 }
+
+/* DURAÇÃO DOS EVENTOS */
+
+#tipo-duracao {
+  cursor: pointer;
+}
+
+#campo-data-final {
+  animation: aparecerData .25s ease;
+}
+
+@keyframes aparecerData {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

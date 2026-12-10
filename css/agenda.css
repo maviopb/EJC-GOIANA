@@ -789,3 +789,109 @@ body.agenda-modal-aberto {
     }
 
 }
+
+/* =========================================
+   EVENTOS COM PERÍODO DE DURAÇÃO
+========================================= */
+
+.agenda-data-periodo {
+    background: linear-gradient(
+        145deg,
+        #eaf3f9,
+        #dcebf5
+    );
+
+    padding: 8px 4px;
+    flex-shrink: 0;
+}
+
+.agenda-data-periodo strong {
+    font-size: 25px;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.agenda-data-periodo span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+
+/* EVENTOS ENTRE MESES DIFERENTES */
+
+.agenda-data-meses {
+    gap: 4px;
+}
+
+.agenda-data-meses strong {
+    font-size: 20px;
+    letter-spacing: -.5px;
+}
+
+.agenda-data-meses .agenda-data-ate {
+    margin: 0;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+
+/* TEXTO COM O PERÍODO COMPLETO */
+
+.agenda-evento-conteudo .agenda-periodo-texto {
+    color: #58758b;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+
+/* RESPONSIVIDADE - TABLET */
+
+@media (max-width: 768px) {
+
+    .agenda-data-periodo strong {
+        font-size: 21px;
+    }
+
+    .agenda-data-meses strong {
+        font-size: 17px;
+    }
+
+}
+
+
+/* RESPONSIVIDADE - CELULAR */
+
+@media (max-width: 480px) {
+
+    .agenda-data-periodo {
+        width: 62px;
+        min-width: 62px;
+        height: 70px;
+    }
+
+    .agenda-data-periodo strong {
+        font-size: 18px;
+        letter-spacing: -.8px;
+    }
+
+    .agenda-data-periodo span {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .agenda-data-meses strong {
+        font-size: 16px;
+    }
+
+    .agenda-data-meses .agenda-data-ate {
+        font-size: 7px;
+    }
+
+    .agenda-evento-conteudo .agenda-periodo-texto {
+        font-size: 11px;
+    }
+
+}

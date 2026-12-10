@@ -1,5 +1,3 @@
-
-
 import { auth, db } from "../js/firebase-config.js";
 
 import {
@@ -39,11 +37,87 @@ let versaoImagem = 0;
 
 
 // =====================================
+// DURAÇÃO DO EVENTO
+// =====================================
+
+function atualizarDuracao() {
+
+    const periodo =
+        $("tipo-duracao").value === "periodo";
+
+    $("campo-data-final").hidden = !periodo;
+
+    $("data-final").required = periodo;
+
+    $("label-data").textContent = periodo
+        ? "Data inicial *"
+        : "Data *";
+
+    $("data-final").min = $("data").value;
+
+    if (!periodo) {
+        $("data-final").value = "";
+    }
+
+}
+
+$("tipo-duracao").addEventListener(
+    "change",
+    atualizarDuracao
+);
+
+$("data").addEventListener("change", () => {
+
+    atualizarDuracao();
+
+    if (
+        $("data-final").value &&
+        $("data-final").value < $("data").value
+    ) {
+
+        $("data-final").value = "";
+
+    }
+
+});
+
+atualizarDuracao();
+
+
+// =====================================
+// FORMATAR DATAS
+// =====================================
+
+function formatarData(data) {
+
+    return data
+        ? data.split("-").reverse().join("/")
+        : "";
+
+}
+
+function formatarPeriodo(evento) {
+
+    const inicio = formatarData(evento.data);
+
+    return evento.tipoDuracao === "periodo" &&
+        evento.dataFinal
+
+        ? `${inicio} até ${formatarData(evento.dataFinal)}`
+
+        : inicio;
+
+}
+
+
+// =====================================
 // MENSAGENS
 // =====================================
 
 function avisar(texto) {
+
     mensagem.textContent = texto;
+
 }
 
 function mostrarErro(erro) {
@@ -76,7 +150,10 @@ function mostrarErro(erro) {
 
 function validarImagem(valor) {
 
-    if (typeof valor !== "string" || !valor.trim()) {
+    if (
+        typeof valor !== "string" ||
+        !valor.trim()
+    ) {
         return "";
     }
 
@@ -84,27 +161,42 @@ function validarImagem(valor) {
         /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/
             .test(valor)
     ) {
-        return valor.length <= 600000 ? valor : "";
+
+        return valor.length <= 600000
+            ? valor
+            : "";
+
     }
 
     try {
 
-        const base = new URL("../", document.baseURI);
+        const base = new URL(
+            "../",
+            document.baseURI
+        );
+
         const url = new URL(valor, base);
 
         if (url.protocol === "https:") {
+
             return url.href;
+
         }
 
         if (
             url.protocol === "http:" &&
-            ["localhost", "127.0.0.1"].includes(url.hostname)
+            ["localhost", "127.0.0.1"]
+                .includes(url.hostname)
         ) {
+
             return url.href;
+
         }
 
     } catch {
+
         return "";
+
     }
 
     return "";
@@ -123,11 +215,14 @@ function mostrarImagem(valor) {
     if (imagem) {
 
         $("imagem-visualizacao").src = imagem;
+
         $("imagem-preview").hidden = false;
 
     } else {
 
-        $("imagem-visualizacao").removeAttribute("src");
+        $("imagem-visualizacao")
+            .removeAttribute("src");
+
         $("imagem-preview").hidden = true;
 
     }
@@ -183,7 +278,8 @@ async function compactarImagem(arquivo) {
             )
         );
 
-        const canvas = document.createElement("canvas");
+        const canvas =
+            document.createElement("canvas");
 
         canvas.width = Math.max(
             1,
@@ -200,14 +296,16 @@ async function compactarImagem(arquivo) {
         ctx.fillStyle = "#ffffff";
 
         ctx.fillRect(
-            0, 0,
+            0,
+            0,
             canvas.width,
             canvas.height
         );
 
         ctx.drawImage(
             imagem,
-            0, 0,
+            0,
+            0,
             canvas.width,
             canvas.height
         );
@@ -267,13 +365,15 @@ $("imagem-arquivo").addEventListener(
         const versao = ++versaoImagem;
 
         processandoImagem = true;
+
         $("salvar").disabled = true;
 
         avisar("Preparando imagem...");
 
         try {
 
-            const resultado = await compactarImagem(arquivo);
+            const resultado =
+                await compactarImagem(arquivo);
 
             if (versao !== versaoImagem) return;
 
@@ -292,7 +392,8 @@ $("imagem-arquivo").addEventListener(
             console.error(erro);
 
             avisar(
-                erro.message || "Erro ao carregar imagem."
+                erro.message ||
+                "Erro ao carregar imagem."
             );
 
         } finally {
@@ -300,6 +401,7 @@ $("imagem-arquivo").addEventListener(
             if (versao === versaoImagem) {
 
                 processandoImagem = false;
+
                 $("salvar").disabled = salvando;
 
             }
@@ -317,7 +419,9 @@ $("imagem-arquivo").addEventListener(
 $("imagem-link").addEventListener("input", () => {
 
     versaoImagem++;
+
     processandoImagem = false;
+
     $("salvar").disabled = salvando;
 
     imagemEvento = $("imagem-link").value.trim();
@@ -336,14 +440,18 @@ $("imagem-link").addEventListener("input", () => {
 function removerImagem() {
 
     versaoImagem++;
+
     processandoImagem = false;
 
     imagemEvento = "";
 
     $("imagem-arquivo").value = "";
+
     $("imagem-link").value = "";
 
-    $("imagem-visualizacao").removeAttribute("src");
+    $("imagem-visualizacao")
+        .removeAttribute("src");
+
     $("imagem-preview").hidden = true;
 
     $("salvar").disabled = salvando;
@@ -363,6 +471,10 @@ $("remover-imagem").addEventListener(
 function limparFormulario() {
 
     $("form-evento").reset();
+
+    $("tipo-duracao").value = "unico";
+
+    atualizarDuracao();
 
     $("publicado").checked = true;
 
@@ -450,6 +562,7 @@ $("sair").addEventListener("click", async () => {
 onAuthStateChanged(auth, async usuario => {
 
     telaLogin.hidden = Boolean(usuario);
+
     painel.hidden = !usuario;
 
     $("sair").hidden = !usuario;
@@ -536,11 +649,13 @@ function renderizarEventos() {
 
     eventosCarregados.forEach(evento => {
 
-        const item = document.createElement("article");
+        const item =
+            document.createElement("article");
 
         item.className = "evento-item";
 
-        const estado = document.createElement("span");
+        const estado =
+            document.createElement("span");
 
         estado.className = "estado";
 
@@ -548,31 +663,41 @@ function renderizarEventos() {
             ? "PUBLICADO"
             : "RASCUNHO";
 
-        const titulo = document.createElement("h3");
+        const titulo =
+            document.createElement("h3");
 
         titulo.textContent =
             evento.titulo || "Sem título";
 
-        const detalhes = document.createElement("p");
+        const detalhes =
+            document.createElement("p");
 
         detalhes.textContent = [
 
-            evento.data,
+            formatarPeriodo(evento),
+
             evento.hora,
+
             evento.local
 
         ].filter(Boolean).join(" • ");
 
-        item.append(estado, titulo, detalhes);
+        item.append(
+            estado,
+            titulo,
+            detalhes
+        );
 
 
         // MINIATURA NO PAINEL
 
-        const urlImagem = validarImagem(evento.imagem);
+        const urlImagem =
+            validarImagem(evento.imagem);
 
         if (urlImagem) {
 
-            const imagem = document.createElement("img");
+            const imagem =
+                document.createElement("img");
 
             imagem.src = urlImagem;
 
@@ -582,9 +707,13 @@ function renderizarEventos() {
             imagem.loading = "lazy";
 
             imagem.style.width = "75px";
+
             imagem.style.height = "95px";
+
             imagem.style.objectFit = "cover";
+
             imagem.style.borderRadius = "10px";
+
             imagem.style.marginBottom = "12px";
 
             imagem.addEventListener("error", () => {
@@ -600,11 +729,16 @@ function renderizarEventos() {
 
         // AÇÕES
 
-        const acoes = document.createElement("div");
+        const acoes =
+            document.createElement("div");
 
         acoes.className = "evento-acoes";
 
-        const editar = document.createElement("button");
+
+        // BOTÃO EDITAR
+
+        const editar =
+            document.createElement("button");
 
         editar.type = "button";
 
@@ -617,7 +751,11 @@ function renderizarEventos() {
             () => editarEvento(evento)
         );
 
-        const excluir = document.createElement("button");
+
+        // BOTÃO EXCLUIR
+
+        const excluir =
+            document.createElement("button");
 
         excluir.type = "button";
 
@@ -630,7 +768,10 @@ function renderizarEventos() {
             () => excluirEvento(evento)
         );
 
-        acoes.append(editar, excluir);
+        acoes.append(
+            editar,
+            excluir
+        );
 
         item.appendChild(acoes);
 
@@ -653,12 +794,36 @@ $("form-evento").addEventListener(
 
         if (processandoImagem || salvando) return;
 
+
+        // VALIDAR PERÍODO
+
+        if (
+            $("tipo-duracao").value === "periodo" &&
+            (
+                !$("data-final").value ||
+                $("data-final").value < $("data").value
+            )
+        ) {
+
+            avisar(
+                "Informe uma data final igual ou posterior à data inicial."
+            );
+
+            return;
+
+        }
+
+
+        // VALIDAR IMAGEM
+
         if (
             imagemEvento &&
             !validarImagem(imagemEvento)
         ) {
 
-            avisar("O endereço da imagem é inválido.");
+            avisar(
+                "O endereço da imagem é inválido."
+            );
 
             return;
 
@@ -667,13 +832,26 @@ $("form-evento").addEventListener(
         const botao = $("salvar");
 
         salvando = true;
+
         botao.disabled = true;
+
+
+        // DADOS DO EVENTO
 
         const dados = {
 
             titulo: $("titulo").value.trim(),
 
             data: $("data").value,
+
+            tipoDuracao: $("tipo-duracao").value,
+
+            dataFinal:
+                $("tipo-duracao").value === "periodo"
+
+                    ? $("data-final").value
+
+                    : "",
 
             hora: $("hora").value,
 
@@ -691,13 +869,20 @@ $("form-evento").addEventListener(
 
         };
 
+
+        // SALVAR NO FIREBASE
+
         try {
 
             if (eventoEditando) {
 
                 await updateDoc(
 
-                    doc(db, "eventos", eventoEditando),
+                    doc(
+                        db,
+                        "eventos",
+                        eventoEditando
+                    ),
 
                     dados
 
@@ -710,8 +895,11 @@ $("form-evento").addEventListener(
             } else {
 
                 await addDoc(
+
                     collection(db, "eventos"),
+
                     dados
+
                 );
 
                 avisar(
@@ -731,6 +919,7 @@ $("form-evento").addEventListener(
         } finally {
 
             salvando = false;
+
             botao.disabled = processandoImagem;
 
         }
@@ -755,13 +944,33 @@ function editarEvento(evento) {
 
     $("data").value = evento.data || "";
 
+
+    // RECUPERAR PERÍODO
+
+    $("tipo-duracao").value =
+        evento.tipoDuracao === "periodo"
+
+            ? "periodo"
+
+            : "unico";
+
+    $("data-final").value =
+        evento.dataFinal || "";
+
+    atualizarDuracao();
+
+
+    // DEMAIS INFORMAÇÕES
+
     $("hora").value = evento.hora || "";
 
     $("local").value = evento.local || "";
 
-    $("tipo").value = evento.tipo || "ENCONTRO";
+    $("tipo").value =
+        evento.tipo || "ENCONTRO";
 
-    $("descricao").value = evento.descricao || "";
+    $("descricao").value =
+        evento.descricao || "";
 
     $("link").value = evento.link || "";
 
@@ -781,6 +990,8 @@ function editarEvento(evento) {
 
     mostrarImagem(imagemEvento);
 
+
+    // ATUALIZAR FORMULÁRIO
 
     $("titulo-form").textContent =
         "Editar evento";
@@ -807,7 +1018,11 @@ function editarEvento(evento) {
 
 $("cancelar").addEventListener("click", () => {
 
-    if (!salvando) limparFormulario();
+    if (!salvando) {
+
+        limparFormulario();
+
+    }
 
 });
 
@@ -821,7 +1036,9 @@ async function excluirEvento(evento) {
     if (salvando) return;
 
     const confirmou = confirm(
+
         `Deseja realmente excluir "${evento.titulo}"?`
+
     );
 
     if (!confirmou) return;
@@ -829,7 +1046,9 @@ async function excluirEvento(evento) {
     try {
 
         await deleteDoc(
+
             doc(db, "eventos", evento.id)
+
         );
 
         if (eventoEditando === evento.id) {
@@ -838,7 +1057,9 @@ async function excluirEvento(evento) {
 
         }
 
-        avisar("Evento excluído com sucesso!");
+        avisar(
+            "Evento excluído com sucesso!"
+        );
 
         await carregarEventos();
 
